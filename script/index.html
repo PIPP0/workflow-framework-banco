@@ -42,11 +42,24 @@
     .notas-cabecera .donde { margin: 0; }
     #notasEstado { font-size: 13px; color: var(--verde-osc); font-weight: 600; opacity: 0; transition: opacity .3s ease; }
     #notasEstado.visible { opacity: 1; }
+    #notasVista {
+      min-height: 60px; white-space: pre-wrap; word-break: break-all;
+      font: 14px/1.5 ui-monospace, "Overpass Mono", monospace;
+      border: 1px solid var(--linea); border-radius: 10px; padding: 10px 12px; background: var(--fondo);
+    }
+    #notasVista.vacio { color: var(--suave); font-style: italic; font-family: inherit; }
     textarea#notasTexto {
-      width: 100%; min-height: 110px; resize: vertical; font: 14px/1.5 ui-monospace, "Overpass Mono", monospace;
+      display: none; width: 100%; min-height: 110px; resize: vertical; font: 14px/1.5 ui-monospace, "Overpass Mono", monospace;
       border: 1px solid var(--linea); border-radius: 10px; padding: 10px 12px; color: var(--texto); background: var(--fondo);
     }
     textarea#notasTexto:focus { outline: 2px solid var(--azul); outline-offset: 1px; }
+    .notas-botones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+    button.guardar { background: var(--verde); color: #fff; }
+    button.guardar:hover { background: #36AD1F; border-color: #36AD1F; }
+    button.editar { background: #fff; color: var(--verde); }
+    button.editar:hover { background: var(--verde-claro); }
+    button.eliminar { background: #fff; color: #BB1114; border-color: #BB1114; margin-right: auto; }
+    button.eliminar:hover { background: #FDE8E8; }
   </style>
 </head>
 <body>
@@ -82,7 +95,13 @@
       <p class="donde">Por ejemplo, pega aquí la URL <code>/exec</code> que te dio Google al implementar — queda guardada en este navegador para la próxima vez que abras esta página.</p>
       <span id="notasEstado">✓ Guardado</span>
     </div>
+    <div id="notasVista" class="vacio">Aún no has guardado nada. Pulsa «Editar» para escribir.</div>
     <textarea id="notasTexto" placeholder="https://script.google.com/macros/s/.../exec"></textarea>
+    <div class="notas-botones">
+      <button id="btnEliminarNotas" type="button" class="eliminar" style="display:none">Eliminar</button>
+      <button id="btnEditarNotas" type="button" class="editar">Editar</button>
+      <button id="btnGuardarNotas" type="button" class="guardar" style="display:none">Guardar</button>
+    </div>
   </div>
 
   <footer>Si tras pegar todo la página queda en blanco o sin diseño, revisa que los 3 nombres estén exactos (mayúsculas incluidas): <code>Code</code> e <code>Index</code>.</footer>
@@ -154,20 +173,48 @@
   // ---------- Notas (se guardan en este navegador, no salen de tu computador) ----------
   (function () {
     var CLAVE = 'workflow-banco-script-notas';
+    var vista = document.getElementById('notasVista');
     var campo = document.getElementById('notasTexto');
     var estado = document.getElementById('notasEstado');
-    var temporizador = null;
+    var btnEditar = document.getElementById('btnEditarNotas');
+    var btnGuardar = document.getElementById('btnGuardarNotas');
+    var btnEliminar = document.getElementById('btnEliminarNotas');
 
-    try { campo.value = localStorage.getItem(CLAVE) || ''; } catch (e) {}
+    function leer(){ try { return localStorage.getItem(CLAVE) || ''; } catch (e) { return ''; } }
 
-    campo.addEventListener('input', function () {
-      estado.classList.remove('visible');
-      clearTimeout(temporizador);
-      temporizador = setTimeout(function () {
-        try { localStorage.setItem(CLAVE, campo.value); } catch (e) { return; }
-        estado.classList.add('visible');
-        setTimeout(function () { estado.classList.remove('visible'); }, 1800);
-      }, 400);
+    function mostrarVista(texto){
+      vista.style.display = '';
+      campo.style.display = 'none';
+      btnEditar.style.display = '';
+      btnGuardar.style.display = 'none';
+      btnEliminar.style.display = texto ? '' : 'none';
+      if (texto){ vista.textContent = texto; vista.classList.remove('vacio'); }
+      else { vista.textContent = 'Aún no has guardado nada. Pulsa «Editar» para escribir.'; vista.classList.add('vacio'); }
+    }
+
+    mostrarVista(leer());
+
+    btnEditar.addEventListener('click', function () {
+      campo.value = leer();
+      vista.style.display = 'none';
+      campo.style.display = '';
+      btnEditar.style.display = 'none';
+      btnEliminar.style.display = 'none';
+      btnGuardar.style.display = '';
+      campo.focus();
+    });
+
+    btnGuardar.addEventListener('click', function () {
+      try { localStorage.setItem(CLAVE, campo.value); } catch (e) {}
+      mostrarVista(campo.value);
+      estado.classList.add('visible');
+      setTimeout(function () { estado.classList.remove('visible'); }, 1800);
+    });
+
+    btnEliminar.addEventListener('click', function () {
+      if (!confirm('¿Eliminar el texto guardado? No se puede deshacer.')) return;
+      try { localStorage.removeItem(CLAVE); } catch (e) {}
+      mostrarVista('');
     });
   })();
 </script>
