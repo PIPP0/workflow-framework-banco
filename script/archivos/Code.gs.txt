@@ -1,0 +1,37 @@
+/**
+ * Framework de Innovación IA | Bci — versión Google Apps Script
+ *
+ * Es el mismo sitio que pipp0.github.io/workflow-framework-banco, pero dentro de tu
+ * cuenta de Google del trabajo: el acceso lo controla el despliegue (solo personas de
+ * tu organización) y el progreso del checklist se guarda por persona, automáticamente,
+ * usando PropertiesService — no hay Drive ni base de datos externa que mantener.
+ *
+ * El navegador llama a las funciones api* mediante google.script.run (ver Index.html).
+ */
+
+var TITULO = 'Framework de Innovación IA';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle(TITULO)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
+}
+
+function emailActual_() {
+  try { return Session.getActiveUser().getEmail() || null; } catch (e) { return null; }
+}
+
+// ====================== API para el navegador ======================
+
+/** Progreso guardado de la persona que consulta (checklist marcado). */
+function apiGetProgreso() {
+  var raw = PropertiesService.getUserProperties().getProperty('progreso');
+  return raw ? JSON.parse(raw) : {};
+}
+
+/** Guarda el progreso de la persona que consulta. progreso = { 'v2-s0-b0': true, ... } */
+function apiGuardarProgreso(progreso) {
+  PropertiesService.getUserProperties().setProperty('progreso', JSON.stringify(progreso || {}));
+  return true;
+}

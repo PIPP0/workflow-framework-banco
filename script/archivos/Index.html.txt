@@ -1,0 +1,1026 @@
+<title>Framework de Innovación IA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;500;600;700&family=Overpass+Mono:wght@500;600&display=swap');
+
+  :root{
+    --bg:#f0f3f5;
+    --surface:#ffffff;
+    --surface-raised:#ffffff;
+    --ink:#000000;
+    --ink-soft:#3d4f5c;
+    --ink-muted:#587184;
+    --border:#c2ced6;
+    --border-soft:#e0e6eb;
+
+    --brand:#006ef5;
+    --brand-ink:#0057c2;
+    --brand-cta:#248910;
+    --brand-cta-hover:#36ad1f;
+    --brand-cta-press:#185c0a;
+
+    --success:#248910;
+    --success-ink:#185c0a;
+    --success-border:#b8ebad;
+    --success-soft:#edfaeb;
+
+    --danger:#bb1114;
+    --danger-ink:#8c0d0f;
+    --danger-soft:#fde8e8;
+
+    --warning:#cb9f00;
+    --warning-ink:#665000;
+    --warning-border:#ffe999;
+
+    --base-ink:#3d4f5c;
+    --node-ring:#f0f3f5;
+    --logo-plate:transparent;
+
+    --radius-sm:4px;
+    --radius-md:8px;
+    --radius-lg:16px;
+    --radius-pill:9999px;
+    --shadow-sm:0px 2px 4px rgba(0,0,0,0.1);
+    --shadow-md:0px 4px 8px rgba(0,0,0,0.12);
+    --shadow-lg:0px 8px 16px rgba(0,0,0,0.15);
+
+    --accent-1:#0057c2;
+    --accent-2:#248910;
+    --accent-3:#997800;
+    --accent-4:#3d4f5c;
+    --accent-5:#00295c;
+    --accent-6:#bb1114;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#001229;
+      --surface:#00295c;
+      --surface-raised:#00295c;
+      --ink:#ffffff;
+      --ink-soft:#c2ddff;
+      --ink-muted:#8fc1ff;
+      --border:#00408f;
+      --border-soft:#00295c;
+
+      --brand:#5ca5ff;
+      --brand-ink:#c2ddff;
+      --brand-cta:#36ad1f;
+      --brand-cta-hover:#4ccc33;
+      --brand-cta-press:#248910;
+
+      --success:#70d65c;
+      --success-ink:#94e085;
+      --success-border:#185c0a;
+      --success-soft:#0c2e05;
+
+      --danger:#ee4447;
+      --danger-ink:#f27375;
+      --danger-soft:#2f0405;
+
+      --warning:#ffd333;
+      --warning-ink:#ffe999;
+      --warning-border:#997800;
+
+      --base-ink:#c2ddff;
+      --node-ring:#001229;
+      --logo-plate:#ffffff;
+
+      --accent-1:#5ca5ff;
+      --accent-2:#70d65c;
+      --accent-3:#ffd333;
+      --accent-4:#a3b5c2;
+      --accent-5:#8fc1ff;
+      --accent-6:#ee4447;
+    }
+  }
+
+  :root[data-theme="dark"]{
+    --bg:#001229;
+    --surface:#00295c;
+    --surface-raised:#00295c;
+    --ink:#ffffff;
+    --ink-soft:#c2ddff;
+    --ink-muted:#8fc1ff;
+    --border:#00408f;
+    --border-soft:#00295c;
+
+    --brand:#5ca5ff;
+    --brand-ink:#c2ddff;
+    --brand-cta:#36ad1f;
+    --brand-cta-hover:#4ccc33;
+    --brand-cta-press:#248910;
+
+    --success:#70d65c;
+    --success-ink:#94e085;
+    --success-border:#185c0a;
+    --success-soft:#0c2e05;
+
+    --danger:#ee4447;
+    --danger-ink:#f27375;
+    --danger-soft:#2f0405;
+
+    --warning:#ffd333;
+    --warning-ink:#ffe999;
+    --warning-border:#997800;
+
+    --base-ink:#c2ddff;
+    --node-ring:#001229;
+    --logo-plate:#ffffff;
+
+    --accent-1:#5ca5ff;
+    --accent-2:#70d65c;
+    --accent-3:#ffd333;
+    --accent-4:#a3b5c2;
+    --accent-5:#8fc1ff;
+    --accent-6:#ee4447;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{ margin:0; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Overpass', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 1.5rem; }
+  h1,h2,h3,h4{ font-family:'Overpass', ui-sans-serif, sans-serif; margin:0; text-wrap:balance; }
+  .mono{ font-family:'Overpass Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  p{ margin:0; }
+  a{ color:inherit; }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    padding:4rem 0 3.5rem;
+    overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  .hero::before{
+    content:'';
+    position:absolute; top:-30%; right:-10%;
+    width:44rem; height:44rem;
+    background:radial-gradient(circle, color-mix(in srgb, var(--brand) 10%, transparent) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; max-width:44rem; }
+  .hero-logo{ background:var(--logo-plate); width:fit-content; border-radius:var(--radius-md); padding:.3rem .5rem; margin:0 0 1.5rem -0.5rem; }
+  .hero-logo img{ display:block; height:26px; width:auto; }
+  .hero .eyebrow{
+    font-size:.74rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--brand-ink); margin-bottom:1rem;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 4vw, 3rem);
+    font-weight:700; letter-spacing:-.01em; line-height:1.1;
+    color:var(--ink);
+    margin-bottom:1.15rem;
+  }
+  .hero .lead{
+    font-size:1.1rem; line-height:1.6; color:var(--ink-soft); max-width:38rem; margin-bottom:1.75rem;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:.6rem;
+    margin-bottom:2rem;
+  }
+  .hero-meta span{
+    font-size:.78rem; font-weight:600; color:var(--ink-soft);
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-pill); padding:.4rem .85rem;
+  }
+  .hero-cta{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--brand-cta); color:#fff; border:none;
+    padding:.85rem 1.75rem; border-radius:var(--radius-pill);
+    font-family:'Overpass', sans-serif; font-weight:600; font-size:.92rem;
+    cursor:pointer; text-decoration:none;
+    transition:filter .15s ease, transform .1s ease;
+  }
+  .hero-cta:hover{ filter:brightness(1.08); }
+  .hero-cta:active{ transform:translateY(1px); }
+  .hero-cta svg{ transition:transform .2s ease; }
+  .hero-cta:hover svg{ transform:translateX(3px); }
+
+  .session-badge{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-size:.74rem; font-weight:600; color:var(--ink-muted);
+    margin-bottom:1.25rem;
+  }
+  .session-badge .dot{ width:.5rem; height:.5rem; border-radius:999px; background:var(--success); flex:0 0 auto; }
+
+  /* ================= SECTION SCAFFOLD ================= */
+  .section{ padding:4rem 0; border-bottom:1px solid var(--border); }
+  .section:last-of-type{ border-bottom:none; }
+  .section-head{ max-width:42rem; margin-bottom:2.5rem; }
+  .section-head .eyebrow{
+    font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-muted); margin-bottom:.65rem;
+  }
+  .section-head h2{ font-size:clamp(1.5rem, 2.4vw, 1.9rem); font-weight:700; color:var(--ink); margin-bottom:.75rem; }
+  .section-head p{ font-size:1rem; line-height:1.6; color:var(--ink-soft); max-width:60ch; }
+  .section-alt{ background:var(--surface); }
+
+  /* ================= PILLARS ================= */
+  .pillars{ display:grid; grid-template-columns:1fr; gap:1.1rem; }
+  @media (min-width:760px){ .pillars{ grid-template-columns:repeat(3,1fr); } }
+  .pillar{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:1.6rem 1.5rem;
+  }
+  .section-alt .pillar{ background:var(--bg); }
+  .pillar .num{
+    font-family:'Overpass Mono', monospace; font-size:.78rem; font-weight:600;
+    width:1.9rem; height:1.9rem; border-radius:var(--radius-pill);
+    display:flex; align-items:center; justify-content:center;
+    background: color-mix(in srgb, var(--pillar-c) 14%, var(--surface));
+    color:var(--pillar-c); margin-bottom:1rem;
+  }
+  .pillar h3{ font-size:1.02rem; font-weight:700; color:var(--ink); margin-bottom:.5rem; }
+  .pillar p{ font-size:.88rem; line-height:1.55; color:var(--ink-soft); }
+
+  /* ================= PREP CHECKLIST ================= */
+  .prep-grid{ display:grid; grid-template-columns:1fr; gap:.9rem; }
+  @media (min-width:760px){ .prep-grid{ grid-template-columns:1fr 1fr; } }
+  .prep-item{
+    display:flex; gap:.9rem; background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-lg); padding:1.15rem 1.25rem;
+  }
+  .prep-item .num{
+    flex:0 0 auto; font-family:'Overpass Mono', monospace; font-weight:600; font-size:.82rem;
+    color:var(--brand-ink); background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+    width:1.9rem; height:1.9rem; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center;
+  }
+  .prep-item h4{ font-size:.92rem; font-weight:700; color:var(--ink); margin-bottom:.3rem; }
+  .prep-item p{ font-size:.85rem; line-height:1.5; color:var(--ink-soft); }
+  .prep-item.flag{ border-color: color-mix(in srgb, var(--warning) 50%, var(--border)); background: color-mix(in srgb, var(--warning) 7%, var(--surface)); }
+  .prep-item.flag .num{ background: color-mix(in srgb, var(--warning) 22%, var(--surface)); color:var(--warning-ink); }
+
+  /* ================= TOOLKIT ================= */
+  .toolkit-grid{ display:grid; grid-template-columns:1fr; gap:1.1rem; }
+  @media (min-width:640px){ .toolkit-grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:980px){ .toolkit-grid{ grid-template-columns:repeat(4,1fr); } }
+  .tool-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem 1.35rem;
+    display:flex; flex-direction:column; gap:.8rem;
+  }
+  .tool-card svg{ color:var(--brand-ink); }
+  .tool-card h4{ font-size:.95rem; font-weight:700; color:var(--ink); }
+  .tool-card p{ font-size:.84rem; line-height:1.5; color:var(--ink-soft); }
+  .tool-tag{
+    align-self:flex-start; font-size:.66rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--success-ink); background:var(--success-soft); border-radius:var(--radius-pill); padding:.3rem .7rem;
+  }
+
+  /* ================= COMPARE ================= */
+  .compare{ display:grid; grid-template-columns:1fr; gap:1.25rem; }
+  @media (min-width:760px){ .compare{ grid-template-columns:1fr 1fr; } }
+  .compare-col{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; }
+  .compare-col h3{ font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:1.25rem; }
+  .compare-col.yes h3{ color:var(--success-ink); }
+  .compare-col.no h3{ color:var(--danger-ink); }
+  .compare-row{ display:flex; gap:.7rem; align-items:flex-start; padding:.6rem 0; border-top:1px solid var(--border-soft); }
+  .compare-row:first-of-type{ border-top:none; }
+  .compare-row svg{ flex:0 0 auto; margin-top:.15rem; }
+  .compare-col.yes svg{ color:var(--success); }
+  .compare-col.no svg{ color:var(--danger); }
+  .compare-row span{ font-size:.9rem; line-height:1.5; color:var(--ink-soft); }
+
+  /* ================= LEARNINGS ================= */
+  .learn-grid{ display:grid; grid-template-columns:1fr; gap:1.1rem; margin-bottom:2rem; }
+  @media (min-width:760px){ .learn-grid{ grid-template-columns:1fr 1fr; } }
+  .learn-card{ border-radius:var(--radius-lg); padding:1.6rem 1.5rem; border:1px solid var(--border); background:var(--surface); }
+  .learn-card.friction{ border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
+  .learn-card.enabler{ border-color: color-mix(in srgb, var(--success) 35%, var(--border)); }
+  .learn-card h3{
+    font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    margin-bottom:1.1rem; display:flex; align-items:center; gap:.5rem;
+  }
+  .learn-card.friction h3{ color:var(--danger-ink); }
+  .learn-card.enabler h3{ color:var(--success-ink); }
+  .learn-card ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.75rem; }
+  .learn-card li{ font-size:.88rem; line-height:1.55; color:var(--ink-soft); padding-left:1rem; position:relative; }
+  .learn-card li::before{ content:'—'; position:absolute; left:0; color:var(--ink-muted); }
+  .learn-card li strong{ color:var(--ink); font-weight:700; }
+
+  .quote-strip{ display:grid; grid-template-columns:1fr; gap:1rem; margin-bottom:2rem; }
+  @media (min-width:760px){ .quote-strip{ grid-template-columns:repeat(3,1fr); } }
+  .quote-card{
+    background: color-mix(in srgb, var(--brand) 5%, var(--surface));
+    border:1px solid color-mix(in srgb, var(--brand) 20%, var(--border));
+    border-radius:var(--radius-md); padding:1.25rem 1.35rem;
+  }
+  .quote-card p{ font-size:.86rem; font-style:italic; line-height:1.55; color:var(--ink); margin-bottom:.65rem; }
+  .quote-card cite{ font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--brand-ink); font-style:normal; }
+
+  .untouchable{
+    border-left:4px solid var(--brand);
+    background:var(--surface);
+    border-radius:0 var(--radius-lg) var(--radius-lg) 0;
+    padding:1.75rem 2rem;
+  }
+  .untouchable p{ font-size:1.05rem; line-height:1.6; color:var(--ink); font-weight:600; margin-bottom:.75rem; }
+  .untouchable cite{ font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); font-style:normal; }
+
+  /* ================= TRACKER INTRO ================= */
+  .tracker-intro{ max-width:42rem; margin-bottom:2rem; }
+  .tracker-intro .eyebrow{ font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:.65rem; }
+  .tracker-intro h2{ font-size:clamp(1.5rem, 2.4vw, 1.9rem); font-weight:700; color:var(--ink); margin-bottom:.75rem; }
+  .tracker-intro p{ font-size:1rem; line-height:1.6; color:var(--ink-soft); }
+
+  /* ================= FOOTER ================= */
+  .site-footer{ padding:2.5rem 0 3.5rem; text-align:center; }
+  .site-footer p{ font-size:.8rem; color:var(--ink-muted); }
+
+  /* ================= TRACKER (existing tool) ================= */
+  .header{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end;
+    gap:1.5rem; padding-bottom:1.5rem; margin-bottom:1.5rem;
+  }
+  .header-left h1{
+    font-size:clamp(1.4rem, 2vw, 1.8rem); font-weight:700; color:var(--ink);
+    letter-spacing:-.01em; line-height:1.16; max-width:26ch;
+  }
+  .header-right{ display:flex; flex-direction:column; align-items:flex-end; gap:.75rem; }
+  .badges-row{ display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; justify-content:flex-end; }
+  .badge{
+    padding:.5rem 1rem; border-radius:var(--radius-pill); font-size:.7rem; font-weight:700;
+    letter-spacing:.06em; text-transform:uppercase; white-space:nowrap;
+  }
+  .badge-new{ background: color-mix(in srgb, var(--success) 14%, var(--surface)); color:var(--success-ink); border:1px solid var(--success-border); }
+  .badge-next{ background: color-mix(in srgb, var(--brand) 8%, var(--surface)); color:var(--brand-ink); border:1px solid color-mix(in srgb, var(--brand) 35%, var(--border)); }
+  .badge-progress{ background: var(--border-soft); color:var(--ink-soft); border:1px solid var(--border); font-family:'Overpass Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  .version-switch{ display:inline-flex; background:var(--border-soft); border:1px solid var(--border); border-radius:var(--radius-pill); padding:.2rem; gap:.2rem; }
+  .version-btn{
+    border:none; background:none; padding:.45rem 1rem; border-radius:var(--radius-pill);
+    font-family:'Overpass', sans-serif; font-size:.78rem; font-weight:700; color:var(--ink-muted);
+    cursor:pointer; transition:all .2s ease; white-space:nowrap;
+  }
+  .version-btn:hover{ color:var(--ink); }
+  .version-btn.active{ background:var(--brand); color:#fff; box-shadow:var(--shadow-sm); }
+
+  .groups-row{ display:flex; gap:.5rem; padding:0 1.25rem; margin-top:1.75rem; }
+  .group-seg{ display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+  .group-seg .bar{ width:100%; height:3px; border-radius:var(--radius-pill); background:var(--group-color); opacity:.6; }
+  .group-seg .lbl{ font-size:.66rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--group-color); }
+
+  .stepper{ position:relative; display:flex; justify-content:space-between; align-items:center; width:100%; padding:0 1.25rem; margin:1rem 0 1.75rem; }
+  .stepper-track{ position:absolute; left:1.25rem; right:1.25rem; top:50%; height:2px; background:var(--border); transform:translateY(-50%); z-index:0; }
+  .stepper-fill{ position:absolute; left:1.25rem; top:50%; height:2px; background:var(--brand); transform:translateY(-50%); transition:width .5s cubic-bezier(.4,0,.2,1); z-index:1; }
+  .step-node-btn{ position:relative; z-index:2; background:none; border:none; padding:.35rem; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:.5rem; }
+  .step-dot{
+    width:1.75rem; height:1.75rem; border-radius:var(--radius-pill); display:flex; align-items:center; justify-content:center;
+    font-family:'Overpass Mono', monospace; font-size:.72rem; font-weight:600;
+    background:var(--surface); color:var(--ink-muted); border:2px solid var(--border);
+    box-shadow:0 0 0 5px var(--node-ring); transition:all .25s ease;
+  }
+  .step-dot.is-past{ background:var(--brand); border-color:var(--brand); color:#fff; width:1.4rem; height:1.4rem; }
+  .step-dot.is-active{ background:var(--brand); border-color:var(--brand); color:#fff; width:2.15rem; height:2.15rem; font-size:.8rem; box-shadow:0 0 0 5px var(--node-ring), var(--shadow-md); }
+  .step-node-btn:hover .step-dot:not(.is-active):not(.is-past){ border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); }
+  .step-label{ font-size:.68rem; color:var(--ink-muted); max-width:6.5rem; text-align:center; line-height:1.2; display:none; }
+  @media (min-width:760px){ .step-label{ display:block; } }
+
+  .rail{ display:flex; gap:1rem; overflow-x:auto; padding:.5rem .25rem 1.5rem; scroll-snap-type:x proximity; }
+  .rail::-webkit-scrollbar{ height:6px; }
+  .rail::-webkit-scrollbar-thumb{ background:var(--border); border-radius:var(--radius-pill); }
+  .stage-card{
+    flex:0 0 200px; scroll-snap-align:start; background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-lg); cursor:pointer; text-align:left; padding:0; overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; display:flex; flex-direction:column;
+  }
+  .stage-card:hover{ border-color: color-mix(in srgb, var(--card-accent) 40%, var(--border)); }
+  .stage-card .topbar{ height:5px; background:var(--card-accent); opacity:.85; }
+  .stage-card .body{ padding:1.15rem 1.1rem 1.3rem; display:flex; flex-direction:column; align-items:flex-start; gap:.65rem; }
+  .stage-card .idx{
+    width:1.65rem; height:1.65rem; border-radius:var(--radius-pill); background: color-mix(in srgb, var(--card-accent) 12%, var(--surface));
+    color:var(--card-accent); display:flex; align-items:center; justify-content:center;
+    font-family:'Overpass Mono', monospace; font-size:.72rem; font-weight:600;
+  }
+  .stage-card h3{ font-size:.95rem; font-weight:700; color:var(--ink); line-height:1.25; }
+  .stage-card.active{ border:1.5px solid var(--card-accent); box-shadow:var(--shadow-md); transform:translateY(-3px); }
+  .stage-card.active .idx{ background:var(--card-accent); color:#fff; }
+  .stage-card.active h3{ color:var(--card-accent); }
+  .stage-card:focus-visible, .step-node-btn:focus-visible, .version-btn:focus-visible, .hero-cta:focus-visible{ outline:2px solid var(--brand); outline-offset:3px; border-radius:var(--radius-sm); }
+
+  .panel{
+    background:var(--surface); border:1.5px solid var(--panel-accent, var(--border)); border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-lg);
+    overflow:hidden; transition:border-color .35s ease, box-shadow .35s ease;
+  }
+  .panel-grid{ display:grid; grid-template-columns:1fr; gap:0; }
+  @media (min-width:900px){ .panel-grid{ grid-template-columns:1fr 1fr 1fr; } .col + .col{ border-left:1px solid var(--border-soft); } }
+  .col{ padding:2rem 1.9rem; }
+  .col-head{ font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:1.4rem; }
+  .col-head.base{ color:var(--ink-muted); }
+  .col-head.mejoras{ color:var(--success-ink); }
+  .col-head.work{ color:var(--panel-accent, var(--brand-ink)); }
+
+  .task-list{ display:flex; flex-direction:column; gap:.9rem; }
+  .task{ display:flex; align-items:flex-start; gap:.75rem; cursor:pointer; text-align:left; background:none; border:none; padding:0; width:100%; }
+  .task-box{
+    flex:0 0 auto; width:1.3rem; height:1.3rem; border-radius:var(--radius-sm); border:2px solid var(--border);
+    display:flex; align-items:center; justify-content:center; margin-top:.1rem; transition:all .18s ease;
+  }
+  .task-box svg{ opacity:0; transform:scale(.6); transition:all .18s ease; }
+  .task.done .task-box svg{ opacity:1; transform:scale(1); }
+  .task span{ font-size:.92rem; line-height:1.45; transition:color .18s ease; }
+  .task.base .task-box{ border-color:var(--border); }
+  .task.base.done .task-box{ background:var(--base-ink); border-color:var(--base-ink); }
+  .task.base span{ color:var(--ink); font-weight:500; }
+  .task.base.done span{ color:var(--ink-muted); text-decoration:line-through; }
+  .task.mejora .task-box{ border-color:var(--success-border); }
+  .task.mejora.done .task-box{ background:var(--success); border-color:var(--success); }
+  .task.mejora span{ color:var(--success-ink); font-weight:700; }
+  .task.mejora.done span{ color: color-mix(in srgb, var(--success-ink) 45%, var(--ink-muted)); text-decoration:line-through; }
+  .task-box svg path{ stroke:#fff; }
+
+  .work-placeholder{
+    background: color-mix(in srgb, var(--panel-accent, var(--brand)) 8%, var(--surface));
+    border:1px solid color-mix(in srgb, var(--panel-accent, var(--brand)) 28%, var(--border));
+    border-radius:var(--radius-lg); padding:1.75rem; min-height:220px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:.9rem;
+  }
+  .work-placeholder svg{ color:var(--panel-accent, var(--brand)); opacity:.6; }
+  .work-placeholder p{ margin:0; font-size:.86rem; line-height:1.5; color:var(--panel-accent, var(--brand-ink)); }
+  .work-placeholder strong{ color:var(--ink); }
+
+  .timer-card{ background: color-mix(in srgb, var(--ink) 3%, var(--surface)); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.6rem 1.5rem; display:flex; flex-direction:column; align-items:center; }
+  .timer-card h4{ font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:.9rem; }
+  .timer-display{ font-size:2.9rem; font-weight:600; letter-spacing:-.02em; color:var(--ink); margin-bottom:1.4rem; }
+  .timer-buttons{ display:flex; gap:.65rem; width:100%; }
+  .timer-buttons button{ flex:1; padding:.6rem 0; border-radius:var(--radius-pill); border:none; font-family:'Overpass', sans-serif; font-weight:700; font-size:.86rem; cursor:pointer; transition:filter .15s ease, transform .1s ease; }
+  .timer-buttons button:active{ transform:translateY(1px); }
+  .btn-start{ background:var(--brand-cta); color:#fff; }
+  .btn-start.running{ background:var(--warning); color:#141b1f; }
+  .btn-reset{ background:var(--border-soft); color:var(--ink-soft); }
+  .timer-buttons button:hover{ filter:brightness(1.08); }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+</style>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-logo">
+      <img src="https://cdn3.bci.cl/uploads/e682d72b-13b1-49a3-93ce-20f6252e1d17/original/logo_bci_negro.svg" alt="Logo Bci" width="120" height="auto" onerror="this.parentElement.style.display='none'">
+    </div>
+    <div class="session-badge"><span class="dot"></span><span id="sessionLabel">Progreso guardado en tu cuenta</span></div>
+    <div class="eyebrow">HUB Inversiones y Shared Components</div>
+    <h1>Framework de Innovación Transversal e IA</h1>
+    <p class="lead">Guía de autogestión para que cualquier persona del equipo pueda aplicar este framework: conecta equipos y acelera el discovery de productos digitales con inteligencia artificial, sin depender de coordinación externa.</p>
+    <div class="hero-meta">
+      <span>Objetivo: acelerar el impacto de negocio con IA</span>
+      <span>Sinergia operativa entre Hubs</span>
+      <span>Valor del diseño a través de la transversalidad</span>
+    </div>
+    <a class="hero-cta" href="#tracker">
+      Ir al Workflow paso a paso
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Metodología</div>
+      <h2>Tres pilares del framework</h2>
+      <p>Cada sprint que corre bajo este framework se apoya en estos tres principios, en este orden.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar" style="--pillar-c:var(--accent-1)">
+        <div class="num">1</div>
+        <h3>Product Discovery</h3>
+        <p>Identificación de problemas reales con impacto en negocio, antes de construir cualquier solución.</p>
+      </div>
+      <div class="pillar" style="--pillar-c:var(--accent-5)">
+        <div class="num">2</div>
+        <h3>Data-Driven & IA-First</h3>
+        <p>Uso de inteligencia artificial para automatizar investigación y generar prototipos de alta fidelidad.</p>
+      </div>
+      <div class="pillar" style="--pillar-c:var(--accent-2)">
+        <div class="num">3</div>
+        <h3>Validación Ágil</h3>
+        <p>Experimentos rápidos con usuarios sintéticos y reales para asegurar que se construye el producto correcto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Antes de empezar</div>
+      <h2>Lo que necesitas para partir un sprint</h2>
+      <p>Estos son los insumos mínimos antes de agendar la primera jornada. Corresponden a la etapa "Preparación Taller" y "Reunión Inicial" del Workflow.</p>
+    </div>
+    <div class="prep-grid">
+      <div class="prep-item">
+        <div class="num">1</div>
+        <div>
+          <h4>Brief formal de solicitud</h4>
+          <p>Documento que define roles, objetivos, data clave y entregables antes de reservar tiempo del equipo.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <div class="num">2</div>
+        <div>
+          <h4>Reunión Focal & DoR</h4>
+          <p>Definition of Ready: qué se necesita para empezar el sprint y qué se espera como entregable final.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <div class="num">3</div>
+        <div>
+          <h4>Problem Statement & Arquetipos</h4>
+          <p>Arquetipos Bci usados como guía flexible para el equipo, nunca como una restricción que traba la ideación.</p>
+        </div>
+      </div>
+      <div class="prep-item flag">
+        <div class="num">!</div>
+        <div>
+          <h4>Agenda a medio Quarter</h4>
+          <p>Evita programar jornadas en cierres o inicios de Q: fue la fricción #1 detectada en el sprint piloto, y genera ausentismo por demandas operativas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Caja de herramientas</div>
+      <h2>Recursos de IA listos para usar</h2>
+      <p>Todo el equipo tiene acceso a estos recursos para no partir de cero en cada sprint.</p>
+    </div>
+    <div class="toolkit-grid">
+      <div class="tool-card">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <h4>Kit de Prompts base</h4>
+        <p>Set estandarizado de prompts copiar/pegar para automatizar journeys y acelerar revisiones.</p>
+      </div>
+      <div class="tool-card">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>
+        <h4>Gema del Framework</h4>
+        <p>Apoyo metodológico paso a paso: la gema conoce el proceso completo del sprint.</p>
+        <span class="tool-tag">Mejora del piloto</span>
+      </div>
+      <div class="tool-card">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1-3.5 4-5.5 7-5.5s6 2 7 5.5"/></svg>
+        <h4>Gema UXC (Arquetipos)</h4>
+        <p>Arquetipos modelados dentro de una gema lista para usar: elimina la fricción operativa de set-up.</p>
+      </div>
+      <div class="tool-card">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M9 15h6"/></svg>
+        <h4>Usuarios sintéticos</h4>
+        <p>Agentes de IA que simulan testeos de flujos: el recurso de mayor valor detectado en el piloto.</p>
+        <span class="tool-tag">Mayor valor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Alcance</div>
+      <h2>Qué hace y qué no hace este framework</h2>
+      <p>Para alinear expectativas con quien solicita un sprint de innovación.</p>
+    </div>
+    <div class="compare">
+      <div class="compare-col yes">
+        <h3>Sí hacemos</h3>
+        <div class="compare-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mapeo de oportunidades transversales, basado en data.</span></div>
+        <div class="compare-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prototipado de alta fidelidad con IA y AppKit.</span></div>
+        <div class="compare-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Empaquetamiento del Toolkit para todo el banco.</span></div>
+        <div class="compare-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Conexión transversal y discovery continuo entre Hubs.</span></div>
+        <div class="compare-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gestión estratégica en conjunto con los Focals.</span></div>
+      </div>
+      <div class="compare-col no">
+        <h3>No hacemos</h3>
+        <div class="compare-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke-width="3" stroke-linecap="round"/></svg><span>No somos una agencia de pedidos tácticos menores.</span></div>
+        <div class="compare-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke-width="3" stroke-linecap="round"/></svg><span>No reemplazamos el proceso de desarrollo de las células (coding).</span></div>
+        <div class="compare-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke-width="3" stroke-linecap="round"/></svg><span>No definimos la estrategia de negocio de forma aislada.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Aprendizajes del sprint piloto</div>
+      <h2>Qué evitar y qué repetir</h2>
+      <p>Este framework nació de un piloto real. Estos hallazgos son la razón de cada "mejora integrada" que ves en el Workflow.</p>
+    </div>
+    <div class="learn-grid">
+      <div class="learn-card friction">
+        <h3>Fricciones detectadas</h3>
+        <ul>
+          <li><strong>Arquetipos restrictivos:</strong> la excesiva especificación inicial limitó la visión general del modelo y la estrategia de negocio.</li>
+          <li><strong>Pérdida de inercia:</strong> dejar pasar una semana entera entre sesiones enfrió el ritmo y diluyó la concentración del equipo.</li>
+          <li><strong>Calendario complejo:</strong> programar jornadas en cierres o inicios de Q generó ausentismo por demandas operativas.</li>
+          <li><strong>Journey redundante:</strong> mapear el journey completo consumió tiempo crítico que se necesitaba para experimentar.</li>
+        </ul>
+      </div>
+      <div class="learn-card enabler">
+        <h3>Habilitadores clave</h3>
+        <ul>
+          <li><strong>Claridad y preparación:</strong> la reunión previa fue fundamental para dar contexto del problema y definir el objetivo antes de construir.</li>
+          <li><strong>Sinergia de duplas:</strong> combinar roles de distintos segmentos impulsó la creatividad; maquetación + interacción con IA en pareja funcionó con total fluidez.</li>
+          <li><strong>Estructura del tiempo:</strong> dividir el ejercicio en jornadas bien delimitadas, con tiempo 100% protegido, evitó el agotamiento del equipo.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote-strip">
+      <div class="quote-card"><p>"Las gemas con arquetipos nos ahorraron todo el set-up técnico."</p><cite>Participante · Herramienta</cite></div>
+      <div class="quote-card"><p>"Tener retroalimentación instantánea de los usuarios sintéticos fue clave."</p><cite>Participante · Validación</cite></div>
+      <div class="quote-card"><p>"Evitamos dar vueltas en círculos y fuimos directo a lo tangible."</p><cite>Participante · Rendimiento</cite></div>
+    </div>
+    <div class="untouchable">
+      <p>"La reunión de contexto previo demostró ser el pilar vital para el alineamiento del equipo y el éxito del ejercicio. Debe mantenerse sin cambios en las próximas iteraciones."</p>
+      <cite>Acuerdo consensuado del equipo — el elemento intocable</cite>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="tracker">
+  <div class="wrap">
+    <div class="tracker-intro">
+      <div class="eyebrow">Herramienta interactiva</div>
+      <h2>El Workflow, paso a paso</h2>
+      <p>Elige la versión según el formato de tu sprint y marca las actividades a medida que avanzas. <strong>V2</strong> es la versión estándar ya validada; <strong>V3</strong> es la propuesta para comprimir el sprint en una sola jornada. Tu progreso queda guardado en tu cuenta.</p>
+    </div>
+
+    <div class="header">
+      <div class="header-left">
+        <h1 id="pageTitle"></h1>
+      </div>
+      <div class="header-right">
+        <div class="badges-row">
+          <span class="badge badge-progress" id="progressBadge"></span>
+          <span class="badge" id="versionBadge"></span>
+        </div>
+        <div class="version-switch" id="versionSwitch"></div>
+      </div>
+    </div>
+
+    <div class="groups-row" id="groupsRow"></div>
+    <div class="stepper" id="stepper"></div>
+
+    <div class="rail" id="rail"></div>
+
+    <div class="panel" id="panel">
+      <div class="panel-grid">
+        <div class="col">
+          <h4 class="col-head base">Actividades base</h4>
+          <div class="task-list" id="baseList"></div>
+        </div>
+        <div class="col">
+          <h4 class="col-head mejoras">Mejoras integradas</h4>
+          <div class="task-list" id="mejorasList"></div>
+        </div>
+        <div class="col">
+          <h4 class="col-head work">Espacio de trabajo</h4>
+          <div id="workArea"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Framework de Innovación Transversal e IA · HUB Inversiones y Shared Components · <span id="footerDate"></span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CHECK_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var HAS_GAS = typeof google !== 'undefined' && !!google.script && !!google.script.run;
+
+  var PREP = { title:"Preparación Taller", short:"Preparación",
+    base:['Coordinación e insumos.', 'Problem Statement & Arquetipos.'],
+    mejoras:['Brief formal de solicitud.', 'Reunión Focal & DoR (Definition of Ready).'] };
+  var KICKOFF = { title:"Reunión Inicial", short:"Kick Off",
+    base:['Kick Off & contexto del desafío.', 'Reglas de trabajo.'],
+    mejoras:['Presentación que delimita el alcance.', 'Agendamiento estricto a Medio Q (evita cierres).'] };
+
+  var versions = {
+    v2: {
+      key:'v2',
+      label:'V2 · Estándar',
+      title:'Workflow Base del Framework IA',
+      badge:{ text:'Nuevos elementos incorporados', type:'new' },
+      groups:null,
+      stages:[
+        PREP,
+        KICKOFF,
+        { title:"Jornada 1", short:"Jornada 1",
+          base:['Deep Research con IA.', 'Wireframing conceptual.'],
+          mejoras:['Kit de Prompts base listo para usar.', 'Gema de apoyo metodológica (UXC / Framework).', 'Arquetipos como guía flexible (no traba).'] },
+        { title:"Semana Intermedia", short:"Iteración",
+          base:['Iteración de maquetas.', 'Validaciones en vivo.'],
+          mejoras:['Revisiones agendadas de guía intermedia.', 'Evaluación de opción "Jornada Única" (1 día).'] },
+        { title:"Jornada 2", short:"Jornada 2",
+          base:['Laboratorio UI Alta Fidelidad.', 'Prototipado interactivo.'],
+          mejoras:['Plantilla base oficial de presentación.', 'Formato estandarizado para Demo (QR / GIF).', 'Tiempo delimitado del Pitch.'] },
+        { title:"Revisión & Feedback", short:"Feedback",
+          base:['Pitch final & Retroalimentación.'],
+          mejoras:['Feedback de solicitante (vale/negocio).', 'Pauta de entrevistas de adopción IA.', 'Tracking de valor a 1-2 meses post-sprint.'] }
+      ]
+    },
+    v3: {
+      key:'v3',
+      label:'V3 · Jornada Única',
+      title:'Workflow Base del Framework IA — Jornada Única',
+      badge:{ text:'Versión para el próximo sprint', type:'next' },
+      groups:[ {label:'Pre Sprint', count:2, color:'var(--accent-1)'}, {label:'Sprint · 1 día', count:3, color:'var(--accent-5)'}, {label:'Post Sprint', count:1, color:'var(--accent-6)'} ],
+      stages:[
+        PREP,
+        KICKOFF,
+        { title:"Etapa 1", short:"Etapa 1",
+          base:['Deep Research con IA.', 'Wireframe conceptual.'],
+          mejoras:['Kit de Prompts base listo para usar.', 'Gema de apoyo metodológica (UXC / Framework).', 'Arquetipos como guía flexible (no traba).'] },
+        { title:"Etapa 2", short:"Etapa 2",
+          base:['Iteración de maquetas.', 'Validaciones en vivo.'],
+          mejoras:['Revisiones agendadas de guía intermedia.', 'Evaluación de opción "Jornada Única" (1 día).'] },
+        { title:"Etapa 3", short:"Etapa 3",
+          base:['Laboratorio UI Alta Fidelidad.', 'Prototipado interactivo.', 'Pitch final.'],
+          mejoras:['Plantilla base oficial de presentación.', 'Formato estandarizado para Demo (QR / GIF).', 'Tiempo delimitado del Pitch.'] },
+        { title:"Feedback", short:"Feedback",
+          base:['Retroalimentación.'],
+          mejoras:['Feedback de solicitante (Experiencia/negocio).', 'Pauta de entrevistas de adopción IA.', 'Tracking de valor a 1-2 meses post-sprint.'] }
+      ]
+    }
+  };
+
+  var accentVars = ['--accent-1','--accent-2','--accent-3','--accent-4','--accent-5','--accent-6'];
+
+  var state = { version:'v2', stageByVersion:{ v2:0, v3:0 } };
+  var doneTasks = new Set();
+  var timer = { seconds: 7*60, running:false, interval:null };
+  var saveTimeout = null;
+
+  var pageTitleEl = document.getElementById('pageTitle');
+  var versionBadgeEl = document.getElementById('versionBadge');
+  var versionSwitchEl = document.getElementById('versionSwitch');
+  var groupsRowEl = document.getElementById('groupsRow');
+  var stepperEl = document.getElementById('stepper');
+  var railEl = document.getElementById('rail');
+  var panelEl = document.getElementById('panel');
+  var baseListEl = document.getElementById('baseList');
+  var mejorasListEl = document.getElementById('mejorasList');
+  var workAreaEl = document.getElementById('workArea');
+  var progressBadge = document.getElementById('progressBadge');
+  var sessionLabelEl = document.getElementById('sessionLabel');
+
+  function currentVersion(){ return versions[state.version]; }
+  function currentStageIdx(){ return state.stageByVersion[state.version]; }
+  function accentFor(idx){ return 'var(' + accentVars[idx % accentVars.length] + ')'; }
+  function taskId(vKey, stageIdx, kind, i){ return vKey + '-s' + stageIdx + '-' + kind + i; }
+
+  function totalTasksFor(v){
+    return v.stages.reduce(function(n,s){ return n + s.base.length + s.mejoras.length; }, 0);
+  }
+
+  function setVersion(key){
+    if (key === state.version) return;
+    state.version = key;
+    stopTimer();
+    renderAll();
+  }
+
+  function setStage(idx){
+    if (idx === currentStageIdx()) return;
+    state.stageByVersion[state.version] = idx;
+    if (idx !== 4) stopTimer();
+    renderStepper();
+    renderGroups();
+    renderRail();
+    renderPanel();
+  }
+
+  function toggleTask(id, btn){
+    if (doneTasks.has(id)) doneTasks.delete(id); else doneTasks.add(id);
+    btn.classList.toggle('done');
+    updateProgressBadge();
+    guardarProgreso();
+  }
+
+  function guardarProgreso(){
+    if (!HAS_GAS) return;
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(function(){
+      var obj = {};
+      doneTasks.forEach(function(id){ obj[id] = true; });
+      google.script.run.apiGuardarProgreso(obj);
+    }, 350);
+  }
+
+  function cargarProgreso(cb){
+    if (!HAS_GAS){ cb(); return; }
+    google.script.run.withSuccessHandler(function(obj){
+      Object.keys(obj || {}).forEach(function(id){ doneTasks.add(id); });
+      cb();
+    }).withFailureHandler(function(){ cb(); }).apiGetProgreso();
+  }
+
+  function updateProgressBadge(){
+    var v = currentVersion();
+    var total = totalTasksFor(v);
+    var done = 0;
+    v.stages.forEach(function(s, si){
+      s.base.forEach(function(_, i){ if (doneTasks.has(taskId(v.key, si, 'b', i))) done++; });
+      s.mejoras.forEach(function(_, i){ if (doneTasks.has(taskId(v.key, si, 'm', i))) done++; });
+    });
+    progressBadge.textContent = done + ' / ' + total + ' completadas';
+  }
+
+  function renderHeader(){
+    var v = currentVersion();
+    pageTitleEl.textContent = v.title;
+    versionBadgeEl.textContent = v.badge.text;
+    versionBadgeEl.className = 'badge ' + (v.badge.type === 'new' ? 'badge-new' : 'badge-next');
+
+    var html = '';
+    Object.keys(versions).forEach(function(k){
+      var active = k === state.version;
+      html += '<button class="version-btn' + (active ? ' active' : '') + '" data-key="' + k + '">' + versions[k].label + '</button>';
+    });
+    versionSwitchEl.innerHTML = html;
+    versionSwitchEl.querySelectorAll('.version-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ setVersion(btn.dataset.key); });
+    });
+  }
+
+  function renderGroups(){
+    var v = currentVersion();
+    if (!v.groups){ groupsRowEl.innerHTML = ''; return; }
+    var html = '';
+    v.groups.forEach(function(g){
+      html += '<div class="group-seg" style="--group-color:' + g.color + '; flex:' + g.count + ' 0 0;">' +
+        '<span class="bar"></span><span class="lbl">' + g.label + '</span>' +
+      '</div>';
+    });
+    groupsRowEl.innerHTML = html;
+  }
+
+  function renderStepper(){
+    var v = currentVersion();
+    var stageIdx = currentStageIdx();
+    var pct = (stageIdx / (v.stages.length - 1)) * 100;
+    var html = '<div class="stepper-track"></div><div class="stepper-fill" style="width:' + pct + '%"></div>';
+    v.stages.forEach(function(s, i){
+      var cls = 'step-dot' + (i === stageIdx ? ' is-active' : (i < stageIdx ? ' is-past' : ''));
+      html += '<button class="step-node-btn" data-idx="' + i + '" aria-label="Ir a etapa ' + (i+1) + ': ' + s.title + '">' +
+        '<span class="' + cls + '">' + (i+1) + '</span>' +
+        '<span class="step-label">' + s.short + '</span>' +
+        '</button>';
+    });
+    stepperEl.innerHTML = html;
+    stepperEl.querySelectorAll('.step-node-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ setStage(parseInt(btn.dataset.idx, 10)); });
+    });
+  }
+
+  function renderRail(){
+    var v = currentVersion();
+    var stageIdx = currentStageIdx();
+    var html = '';
+    v.stages.forEach(function(s, i){
+      var active = i === stageIdx;
+      html += '<button class="stage-card' + (active ? ' active' : '') + '" style="--card-accent:' + accentFor(i) + '" data-idx="' + i + '">' +
+        (!active ? '<div class="topbar"></div>' : '') +
+        '<div class="body">' +
+          '<span class="idx">' + (i+1) + '</span>' +
+          '<h3>' + s.title + '</h3>' +
+        '</div>' +
+      '</button>';
+    });
+    railEl.innerHTML = html;
+    railEl.querySelectorAll('.stage-card').forEach(function(card){
+      card.addEventListener('click', function(){
+        var idx = parseInt(card.dataset.idx, 10);
+        setStage(idx);
+        card.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+      });
+    });
+  }
+
+  function taskRow(id, text, kind){
+    var isDone = doneTasks.has(id);
+    return '<button class="task ' + kind + (isDone ? ' done' : '') + '" data-id="' + id + '">' +
+      '<span class="task-box">' + CHECK_SVG + '</span>' +
+      '<span>' + text + '</span>' +
+    '</button>';
+  }
+
+  function renderPanel(){
+    var v = currentVersion();
+    var stageIdx = currentStageIdx();
+    var s = v.stages[stageIdx];
+    var accent = accentFor(stageIdx);
+    panelEl.style.setProperty('--panel-accent', accent);
+
+    baseListEl.innerHTML = s.base.map(function(t, i){ return taskRow(taskId(v.key, stageIdx, 'b', i), t, 'base'); }).join('');
+    mejorasListEl.innerHTML = s.mejoras.map(function(t, i){ return taskRow(taskId(v.key, stageIdx, 'm', i), t, 'mejora'); }).join('');
+
+    panelEl.querySelectorAll('.task').forEach(function(btn){
+      btn.addEventListener('click', function(){ toggleTask(btn.dataset.id, btn); });
+    });
+
+    stopTimer();
+    if (stageIdx === 4){
+      timer.seconds = 7*60;
+      workAreaEl.innerHTML =
+        '<div class="timer-card">' +
+          '<h4>Timer del Pitch Oficial</h4>' +
+          '<div class="timer-display mono" id="timerDisplay">07:00</div>' +
+          '<div class="timer-buttons">' +
+            '<button class="btn-start" id="timerToggle">Iniciar</button>' +
+            '<button class="btn-reset" id="timerReset">Reiniciar</button>' +
+          '</div>' +
+        '</div>';
+      document.getElementById('timerToggle').addEventListener('click', toggleTimer);
+      document.getElementById('timerReset').addEventListener('click', resetTimer);
+      renderTimerDisplay();
+    } else {
+      workAreaEl.innerHTML =
+        '<div class="work-placeholder">' +
+          '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M12 2.5c2.8 1.6 4.5 4.6 4.5 8 0 2-1 4.3-2.2 6l-2.3 3-2.3-3C8.5 14.8 7.5 12.5 7.5 10.5c0-3.4 1.7-6.4 4.5-8z"/>' +
+            '<circle cx="12" cy="10.5" r="1.8"/>' +
+            '<path d="M8 16.5c-1.6.6-2.5 1.8-3 3.5 1.8-.3 3.1-1 4-2.3"/>' +
+            '<path d="M16 16.5c1.6.6 2.5 1.8 3 3.5-1.8-.3-3.1-1-4-2.3"/>' +
+          '</svg>' +
+          '<p>Marca las actividades base y las mejoras integradas de <strong>"' + s.title + '"</strong> a medida que avanzas.</p>' +
+        '</div>';
+    }
+  }
+
+  function renderTimerDisplay(){
+    var el = document.getElementById('timerDisplay');
+    if (!el) return;
+    var m = Math.floor(timer.seconds / 60);
+    var sec = timer.seconds % 60;
+    el.textContent = String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+    var toggleBtn = document.getElementById('timerToggle');
+    if (toggleBtn){
+      toggleBtn.textContent = timer.running ? 'Pausar' : 'Iniciar';
+      toggleBtn.classList.toggle('running', timer.running);
+    }
+  }
+
+  function toggleTimer(){
+    timer.running = !timer.running;
+    if (timer.running){
+      timer.interval = setInterval(function(){
+        if (timer.seconds > 0){
+          timer.seconds -= 1;
+          renderTimerDisplay();
+        }
+        if (timer.seconds === 0) stopTimer();
+      }, 1000);
+    } else {
+      clearInterval(timer.interval);
+    }
+    renderTimerDisplay();
+  }
+
+  function resetTimer(){
+    stopTimer();
+    timer.seconds = 7*60;
+    renderTimerDisplay();
+  }
+
+  function stopTimer(){
+    timer.running = false;
+    clearInterval(timer.interval);
+  }
+
+  function renderAll(){
+    renderHeader();
+    renderGroups();
+    renderStepper();
+    renderRail();
+    renderPanel();
+    updateProgressBadge();
+  }
+
+  function renderFooterDate(){
+    var el = document.getElementById('footerDate');
+    if (!el) return;
+    var MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    var d = new Date();
+    el.textContent = MESES[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  if (!HAS_GAS && sessionLabelEl) sessionLabelEl.textContent = 'Progreso de esta sesión (sin guardado)';
+
+  cargarProgreso(function(){
+    renderAll();
+    renderFooterDate();
+  });
+})();
+</script>

@@ -1,139 +1,135 @@
-<title>Framework de Innovación IA — Google Apps Script</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;500;600;700&family=Overpass+Mono:wght@500;600&display=swap');
-
-  :root{
-    --bg:#f0f3f5; --surface:#ffffff;
-    --ink:#000000; --ink-soft:#3d4f5c; --ink-muted:#587184;
-    --border:#c2ced6; --border-soft:#e0e6eb;
-    --brand:#006ef5; --brand-ink:#0057c2;
-    --brand-cta:#248910; --brand-cta-hover:#36ad1f;
-    --success:#248910; --success-ink:#185c0a; --success-soft:#edfaeb;
-    --danger-ink:#8c0d0f;
-    --radius-sm:4px; --radius-md:8px; --radius-lg:16px; --radius-pill:9999px;
-    --shadow-md:0px 4px 8px rgba(0,0,0,0.12);
-    --code-bg:#0b1b2b; --code-ink:#e0e6eb;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#001229; --surface:#00295c;
-      --ink:#ffffff; --ink-soft:#c2ddff; --ink-muted:#8fc1ff;
-      --border:#00408f; --border-soft:#00295c;
-      --brand:#5ca5ff; --brand-ink:#c2ddff;
-      --brand-cta:#36ad1f; --brand-cta-hover:#4ccc33;
-      --success:#70d65c; --success-ink:#94e085; --success-soft:#0c2e05;
-      --danger-ink:#f27375;
-      --code-bg:#001229; --code-ink:#c2ddff;
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Archivos para Apps Script</title>
+  <style>
+    :root {
+      --verde: #248910; --verde-osc: #185C0A; --verde-claro: #EDFAEB;
+      --azul: #0057C2; --texto: #000000; --suave: #3D4F5C; --linea: #E0E6EB; --fondo: #F0F3F5;
     }
-  }
-  :root[data-theme="dark"]{
-    --bg:#001229; --surface:#00295c;
-    --ink:#ffffff; --ink-soft:#c2ddff; --ink-muted:#8fc1ff;
-    --border:#00408f; --border-soft:#00295c;
-    --brand:#5ca5ff; --brand-ink:#c2ddff;
-    --brand-cta:#36ad1f; --brand-cta-hover:#4ccc33;
-    --success:#70d65c; --success-ink:#94e085; --success-soft:#0c2e05;
-    --danger-ink:#f27375;
-    --code-bg:#001229; --code-ink:#c2ddff;
-  }
-
-  *{box-sizing:border-box;}
-  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Overpass',ui-sans-serif,system-ui,sans-serif; }
-  .wrap{ max-width:860px; margin:0 auto; padding:3rem 1.5rem 5rem; }
-  h1,h2,h3{ font-family:'Overpass',sans-serif; margin:0; text-wrap:balance; }
-  p{ margin:0; }
-  a{ color:var(--brand-ink); }
-  code{ font-family:'Overpass Mono', ui-monospace, monospace; }
-
-  .back{ display:inline-flex; align-items:center; gap:.4rem; font-size:.82rem; font-weight:600; color:var(--ink-muted); text-decoration:none; margin-bottom:2rem; }
-  .back:hover{ color:var(--brand-ink); }
-
-  .eyebrow{ font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--brand-ink); margin-bottom:.75rem; }
-  h1{ font-size:clamp(1.8rem,3.4vw,2.4rem); font-weight:700; letter-spacing:-.01em; line-height:1.15; margin-bottom:1rem; }
-  .lead{ font-size:1.05rem; line-height:1.6; color:var(--ink-soft); max-width:62ch; margin-bottom:2.5rem; }
-
-  .badge-pill{ display:inline-flex; align-items:center; gap:.5rem; font-size:.78rem; font-weight:600; background:var(--success-soft); color:var(--success-ink); border-radius:var(--radius-pill); padding:.4rem .9rem; margin-bottom:2rem; }
-  .badge-pill .dot{ width:.5rem; height:.5rem; border-radius:999px; background:var(--success); }
-
-  section{ margin-bottom:3rem; }
-  section h2{ font-size:1.3rem; font-weight:700; margin-bottom:1rem; }
-
-  table{ width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; font-size:.88rem; }
-  table th, table td{ text-align:left; padding:.75rem 1rem; border-bottom:1px solid var(--border-soft); }
-  table th{ color:var(--ink-muted); font-weight:700; text-transform:uppercase; font-size:.7rem; letter-spacing:.06em; background:var(--border-soft); }
-  table tr:last-child td{ border-bottom:none; }
-  td.ok{ color:var(--success-ink); font-weight:600; }
-
-  .steps{ counter-reset:step; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1.25rem; }
-  .steps li{ position:relative; padding-left:2.75rem; }
-  .steps li::before{ counter-increment:step; content:counter(step); position:absolute; left:0; top:0; width:1.9rem; height:1.9rem; border-radius:var(--radius-pill); background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; }
-  .steps h3{ font-size:.98rem; font-weight:700; margin-bottom:.4rem; }
-  .steps p{ font-size:.88rem; line-height:1.55; color:var(--ink-soft); margin-bottom:.5rem; }
-
-  pre{ background:var(--code-bg); color:var(--code-ink); border-radius:var(--radius-md); padding:.9rem 1.1rem; overflow-x:auto; font-size:.82rem; line-height:1.5; margin:0; }
-
-  .callout{ background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--brand); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:1.1rem 1.3rem; font-size:.88rem; line-height:1.55; color:var(--ink-soft); }
-  .callout strong{ color:var(--ink); }
-</style>
-
-<div class="wrap">
-  <a class="back" href="../">
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.5 "Overpass", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+    .volver { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color: var(--suave); text-decoration:none; margin-bottom:22px; }
+    .volver:hover{ color: var(--azul); }
+    h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+    .sub { color: var(--suave); margin: 0 0 24px; }
+    .aviso { background: #E5F1FF; border: 1px solid #C2DDFF; border-radius: 12px; padding: 12px 16px; margin: 0 0 24px; font-size: 15px; }
+    ol.pasos { padding-left: 20px; margin: 0 0 28px; }
+    ol.pasos li { margin: 6px 0; }
+    code { background: #E0E6EB; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+    h2 { font-size: 20px; margin: 28px 0 10px; }
+    .archivo { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
+    .num { width: 34px; height: 34px; border-radius: 50%; background: var(--verde-claro); color: var(--verde-osc); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .nombre { font-weight: 700; }
+    .nombre small { font-weight: 400; color: var(--suave); }
+    .donde { color: var(--suave); font-size: 14px; }
+    .botones { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    button, a.btn { font: inherit; font-weight: 600; font-size: 14px; border-radius: 9999px; padding: 8px 16px; cursor: pointer; text-decoration: none; border: 2px solid var(--verde); }
+    button.copiar { background: var(--verde); color: #fff; }
+    button.copiar:hover { background: #36AD1F; border-color: #36AD1F; }
+    button.copiar.ok { background: var(--verde-osc); border-color: var(--verde-osc); }
+    button.copiar.error { background: #E91619; border-color: #E91619; }
+    a.btn { background: #fff; color: var(--verde); display: inline-block; }
+    a.btn:hover { background: var(--verde-claro); }
+    footer { color: var(--suave); font-size: 14px; margin-top: 28px; }
+    @media (max-width: 620px) { .archivo { grid-template-columns: 34px 1fr; } .botones { grid-column: 1 / -1; justify-content: flex-start; } }
+  </style>
+</head>
+<body>
+<main>
+  <a class="volver" href="../">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
     Volver al sitio
   </a>
 
-  <div class="eyebrow">Edición para tu cuenta de Google del trabajo</div>
-  <h1>Framework de Innovación IA en Google Apps Script</h1>
-  <p class="lead">Es el mismo contenido y el mismo Workflow interactivo que ves en <a href="../">pipp0.github.io/workflow-framework-banco</a>, pero pensado para correr dentro de tu organización: el acceso lo controla Google y el progreso del checklist se guarda automáticamente por persona.</p>
+  <h1>Framework de Innovación IA · archivos para Apps Script</h1>
+  <p class="sub">Los 3 archivos, en el orden en que conviene crearlos. Cada botón <b>Copiar</b> pone el contenido en el portapapeles.</p>
 
-  <span class="badge-pill"><span class="dot"></span>Archivos del proyecto listos — falta desplegarlo con tu cuenta</span>
+  <div class="aviso"><b>Esta página es pública</b>, pero no hay datos sensibles: a diferencia de la versión de Árbol de Ideas, aquí no se incluyen ideas ni información de negocio, solo el código de la página y del servidor.</div>
 
-  <section>
-    <h2>Qué cambia respecto del sitio web</h2>
-    <table>
-      <tr><th></th><th>Sitio web (GitHub Pages)</th><th>Esta versión</th></tr>
-      <tr><td>Quién entra</td><td>Cualquiera con el enlace</td><td class="ok">Solo tu organización</td></tr>
-      <tr><td>Progreso del checklist</td><td>Se pierde al recargar</td><td class="ok">Se guarda por persona</td></tr>
-      <tr><td>Datos</td><td>Ninguno</td><td>PropertiesService de Apps Script</td></tr>
-    </table>
-  </section>
+  <ol class="pasos">
+    <li>En <b>script.google.com</b>, con tu cuenta del trabajo, crea un proyecto nuevo y ponle «Framework de Innovación IA».</li>
+    <li>Para cada fila de abajo: pulsa <b>+</b> → <b>Script</b> o <b>HTML</b> (según se indica) y escribe el nombre <b>exactamente</b> como aparece, sin extensión.</li>
+    <li>Pulsa <b>Copiar</b> aquí, borra lo que trae el archivo en Apps Script y pega.</li>
+    <li>El manifiesto (archivo 1) va en ⚙ <b>Configuración del proyecto</b> → «Mostrar el archivo de manifiesto <code>appsscript.json</code>».</li>
+    <li>Al terminar: <b>Implementar → Nueva implementación → Aplicación web</b> (Ejecutar como: <i>Yo</i> · Acceso: <i>personas de mi organización</i>). Copia la URL que termina en <code>/exec</code> y compártela con tu equipo.</li>
+  </ol>
 
-  <section>
-    <h2>Por qué no está desplegado ya</h2>
-    <div class="callout">
-      Desplegar una Google Apps Script requiere <strong>tu propia cuenta de Google del trabajo</strong> — no se puede
-      hacer desde esta conversación. Los archivos del proyecto (<code>Code.gs</code>, <code>Index.html</code>,
-      <code>appsscript.json</code>) ya están listos en tu computador, en la carpeta
-      <code>workflow-framework-banco-gas/</code>, junto a un <code>LEEME.md</code> con el detalle completo.
-    </div>
-  </section>
+  <h2>Manifiesto</h2>
+  <div id="lista-manifiesto"></div>
+  <h2>Servidor (Script)</h2>
+  <div id="lista-script"></div>
+  <h2>Página (HTML)</h2>
+  <div id="lista-html"></div>
 
-  <section>
-    <h2>Cómo desplegarlo (≈ 5 minutos)</h2>
-    <ol class="steps">
-      <li>
-        <h3>Inicia sesión con clasp</h3>
-        <p>Desde una terminal, dentro de la carpeta <code>workflow-framework-banco-gas</code>:</p>
-        <pre>npx @google/clasp login</pre>
-        <p>Elige tu <strong>cuenta de trabajo</strong> en el navegador que se abre.</p>
-      </li>
-      <li>
-        <h3>Crea el proyecto</h3>
-        <pre>npx @google/clasp create --type webapp --title "Framework de Innovación IA" --rootDir .</pre>
-      </li>
-      <li>
-        <h3>Sube los archivos</h3>
-        <pre>npx @google/clasp push --force</pre>
-      </li>
-      <li>
-        <h3>Implementa como aplicación web</h3>
-        <p><strong>Implementar → Nueva implementación → Aplicación web</strong>:</p>
-        <p>Ejecutar como: <strong>Yo</strong> · Quién tiene acceso: <strong>Cualquier persona de tu organización</strong></p>
-      </li>
-      <li>
-        <h3>Comparte la URL</h3>
-        <p>Copia la URL que termina en <code>/exec</code> y compártela con tu equipo — esa es la dirección final.</p>
-      </li>
-    </ol>
-  </section>
-</div>
+  <footer>Si tras pegar todo la página queda en blanco o sin diseño, revisa que los 3 nombres estén exactos (mayúsculas incluidas): <code>Code</code> e <code>Index</code>.</footer>
+</main>
+
+<script>
+  var VERSION_ARCHIVOS = 'v1-' + Date.now();
+  var ARCHIVOS = [
+    { n: 1, grupo: 'manifiesto', archivo: 'appsscript.json', crear: 'Ya existe: se edita en ⚙ Configuración del proyecto → Mostrar manifiesto', nombre: 'appsscript.json' },
+    { n: 2, grupo: 'script', archivo: 'Code.gs', crear: '+ → Script · nombre: Code', nombre: 'Code', desc: 'Servidor: guarda tu progreso del checklist (sin Drive)' },
+    { n: 3, grupo: 'html', archivo: 'Index.html', crear: '+ → HTML · nombre: Index', nombre: 'Index', desc: 'La página completa (mismo diseño + guardado de progreso)' }
+  ];
+
+  function fila(a) {
+    var d = document.createElement('div');
+    d.className = 'archivo';
+    d.innerHTML = '<div class="num">' + a.n + '</div>' +
+      '<div><div class="nombre">' + a.nombre + ' <small>' + (a.desc || '') + '</small></div>' +
+      '<div class="donde">' + a.crear + ' · <span class="kb">…</span></div></div>' +
+      '<div class="botones"><button type="button" class="copiar">Copiar</button>' +
+      '<a class="btn" href="archivos/' + a.archivo + '.txt" download="' + a.archivo + '">Descargar</a></div>';
+    var btn = d.querySelector('.copiar');
+    btn.addEventListener('click', function () { copiar(a, btn); });
+    document.getElementById('lista-' + a.grupo).appendChild(d);
+    fetch('archivos/' + a.archivo + '.txt?v=' + VERSION_ARCHIVOS, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var lineas = t.split('\n').length;
+      d.querySelector('.kb').textContent = Math.max(1, Math.round(t.length / 1024)) + ' KB · ' + lineas + ' líneas';
+      var pv = document.createElement('div');
+      pv.className = 'donde'; pv.style.cssText = 'font:12px/1.4 ui-monospace,monospace;margin-top:4px;color:#3D4F5C;word-break:break-all';
+      pv.textContent = 'Empieza con: ' + t.replace(/\s+/g, ' ').trim().slice(0, 70) + '…';
+      d.children[1].appendChild(pv);
+    }).catch(function () {});
+  }
+
+  // Los textos se descargan al abrir la página: así, al pulsar «Copiar» se copia al instante, dentro del clic
+  // (algunos navegadores, como Safari, no permiten copiar después de esperar una descarga).
+  var TEXTOS = {};
+  ARCHIVOS.forEach(function (a) {
+    fetch('archivos/' + a.archivo + '.txt?v=' + VERSION_ARCHIVOS, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { TEXTOS[a.archivo] = t; }).catch(function () {});
+  });
+
+  function copiarTexto(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) return Promise.resolve();
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return Promise.reject(new Error('copy'));
+  }
+
+  function copiar(a, btn) {
+    var t = TEXTOS[a.archivo];
+    if (t === undefined) { btn.textContent = 'Cargando… intenta de nuevo'; setTimeout(function () { btn.textContent = 'Copiar'; }, 1800); return; }
+    copiarTexto(t).then(function () {
+      btn.textContent = '✓ Copiado (' + Math.max(1, Math.round(t.length / 1024)) + ' KB)'; btn.className = 'copiar ok';
+      setTimeout(function () { btn.textContent = 'Copiar'; btn.className = 'copiar'; }, 2500);
+    }).catch(function () {
+      btn.textContent = 'No se pudo: usa Descargar'; btn.className = 'copiar error';
+      setTimeout(function () { btn.textContent = 'Copiar'; btn.className = 'copiar'; }, 3500);
+    });
+  }
+
+  ARCHIVOS.forEach(fila);
+</script>
+</body>
+</html>
