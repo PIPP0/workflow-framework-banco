@@ -36,6 +36,17 @@
     a.btn:hover { background: var(--verde-claro); }
     footer { color: var(--suave); font-size: 14px; margin-top: 28px; }
     @media (max-width: 620px) { .archivo { grid-template-columns: 34px 1fr; } .botones { grid-column: 1 / -1; justify-content: flex-start; } }
+
+    .notas { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 16px; margin: 10px 0 0; }
+    .notas-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .notas-cabecera .donde { margin: 0; }
+    #notasEstado { font-size: 13px; color: var(--verde-osc); font-weight: 600; opacity: 0; transition: opacity .3s ease; }
+    #notasEstado.visible { opacity: 1; }
+    textarea#notasTexto {
+      width: 100%; min-height: 110px; resize: vertical; font: 14px/1.5 ui-monospace, "Overpass Mono", monospace;
+      border: 1px solid var(--linea); border-radius: 10px; padding: 10px 12px; color: var(--texto); background: var(--fondo);
+    }
+    textarea#notasTexto:focus { outline: 2px solid var(--azul); outline-offset: 1px; }
   </style>
 </head>
 <body>
@@ -64,6 +75,15 @@
   <div id="lista-script"></div>
   <h2>Página (HTML)</h2>
   <div id="lista-html"></div>
+
+  <h2>Tus notas</h2>
+  <div class="notas">
+    <div class="notas-cabecera">
+      <p class="donde">Por ejemplo, pega aquí la URL <code>/exec</code> que te dio Google al implementar — queda guardada en este navegador para la próxima vez que abras esta página.</p>
+      <span id="notasEstado">✓ Guardado</span>
+    </div>
+    <textarea id="notasTexto" placeholder="https://script.google.com/macros/s/.../exec"></textarea>
+  </div>
 
   <footer>Si tras pegar todo la página queda en blanco o sin diseño, revisa que los 3 nombres estén exactos (mayúsculas incluidas): <code>Code</code> e <code>Index</code>.</footer>
 </main>
@@ -130,6 +150,26 @@
   }
 
   ARCHIVOS.forEach(fila);
+
+  // ---------- Notas (se guardan en este navegador, no salen de tu computador) ----------
+  (function () {
+    var CLAVE = 'workflow-banco-script-notas';
+    var campo = document.getElementById('notasTexto');
+    var estado = document.getElementById('notasEstado');
+    var temporizador = null;
+
+    try { campo.value = localStorage.getItem(CLAVE) || ''; } catch (e) {}
+
+    campo.addEventListener('input', function () {
+      estado.classList.remove('visible');
+      clearTimeout(temporizador);
+      temporizador = setTimeout(function () {
+        try { localStorage.setItem(CLAVE, campo.value); } catch (e) { return; }
+        estado.classList.add('visible');
+        setTimeout(function () { estado.classList.remove('visible'); }, 1800);
+      }, 400);
+    });
+  })();
 </script>
 </body>
 </html>
